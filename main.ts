@@ -17,10 +17,13 @@ import { buildDossier, DossierError, type DossierCaps } from './vendor/makefun-g
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
-function makeWorldReadable(path: string): void {
+function makeWorldReadable(path: string, isOutputRoot = false): void {
+  // Never chmod the output root itself: in the grader it is a mount
+  // point owned by root, and chmod on it fails with EPERM. Only the
+  // entries inside it are ours to make world-readable.
   const info = statSync(path);
   if (info.isDirectory()) {
-    chmodSync(path, 0o755);
+    if (!isOutputRoot) chmodSync(path, 0o755);
     for (const entry of readdirSync(path)) makeWorldReadable(join(path, entry));
   } else {
     chmodSync(path, 0o644);
@@ -47,7 +50,7 @@ const caps: DossierCaps = {
 
 try {
   writeFileSync(join(out, 'dossier.json'), buildDossier(out, caps));
-  makeWorldReadable(out);
+  makeWorldReadable(out, true);
   console.log('dossier.json written');
 } catch (err) {
   if (!(err instanceof DossierError)) throw err;
