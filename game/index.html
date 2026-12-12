@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Cartographer's Descent — a lantern-lit maze</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230a2426'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%2337e08b'/%3E%3C/svg%3E">
+<style>
+  html, body { margin: 0; padding: 0; background: #07181c; height: 100%; overflow: hidden; }
+  body { display: flex; align-items: center; justify-content: center; }
+  #game-canvas { display: block; width: min(100vw, calc(100vh * 16 / 9)); aspect-ratio: 16 / 9;
+    box-shadow: 0 0 60px rgba(0,0,0,.65); cursor: pointer; }
+</style>
+</head>
+<body>
+<canvas id="game-canvas" width="1280" height="720"></canvas>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
